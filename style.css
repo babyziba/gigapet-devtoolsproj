@@ -1,0 +1,165 @@
+/* ===== Global layout & typography ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #000;          /* solid black */
+  color: #f5f5f5;
+}
+
+.app-header {
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #333;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.app-header p {
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 14px;
+}
+
+.app-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* ===== Panels ===== */
+
+.pet-panel,
+.dashboard {
+  background: #111;              /* flat dark panel */
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.pet-panel {
+  flex: 1 1 260px;
+  min-width: 240px;
+  text-align: center;
+}
+
+.dashboard {
+  flex: 1 1 260px;
+  min-width: 260px;
+}
+
+/* ===== Pet image & states ===== */
+
+.pet-image-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #444;
+}
+
+.pet-image {
+  width: 190px;
+  image-rendering: pixelated;
+}
+
+/* Mood states (used by JS .toggleClass) */
+.pet-glow {
+  filter: brightness(1.15);
+}
+
+.pet-tired {
+  filter: grayscale(0.7) brightness(0.8);
+  opacity: 0.8;
+}
+
+/* ===== Message bubble ===== */
+
+.pet-message {
+  margin-top: 14px;
+  min-height: 28px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #222;
+  color: #e5e5e5;
+  font-size: 13px;
+  display: none;   /* shown via jQuery fadeIn/fadeOut */
+}
+
+/* ===== Stats & buttons ===== */
+
+.stat-line {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.mood-line {
+  margin-top: 4px;
+  font-style: italic;
+  color: #c4c4ff;
+}
+
+.button-container {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-button {
+  flex: 1 1 110px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #1f6feb;
+  background: #1f6feb;         /* simple blue button */
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s ease, transform 0.08s ease;
+}
+
+.action-button:hover {
+  background: #2f81f7;
+}
+
+.action-button:active {
+  transform: translateY(1px);
+}
+
+/* ===== Footer ===== */
+
+.app-footer {
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid #333;
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* ===== Small screens ===== */
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+  }
+
+  .app-main {
+    flex-direction: column;
+  }
+
+  .pet-image {
+    width: 150px;
+  }
+}
